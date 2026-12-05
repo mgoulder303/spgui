@@ -1,0 +1,30 @@
+[project]
+name = "spgui"
+version = "0.1.0"
+description = "Desktop GUI for plotting S-parameters from Touchstone (*.sNp) files, built on scikit-rf"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "scikit-rf>=2.2",
+    # Only QtCore/QtGui/QtWidgets are used, so the Essentials wheel is enough
+    # (the full PySide6 package adds WebEngine etc. and is several times larger).
+    "PySide6-Essentials>=6.12",
+    "matplotlib>=3.10",
+    "numpy>=2.0",
+    "scipy>=1.13",
+]
+
+[project.scripts]
+spgui = "spgui.app:main"
+
+[project.gui-scripts]
+# On Windows this becomes a windowless spgui-gui.exe in .venv\Scripts
+spgui-gui = "spgui.app:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "spgui"
+module-root = ""
